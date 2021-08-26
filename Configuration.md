@@ -1,0 +1,1 @@
+The tool is configured using YAML files. There is one top level tool configuration file tool.yml that has general tool settings along with k-NN service specific settings in service.yml files. The format of the configuration files are defined with Cerberus and can be found [here](link-to-schema-files). 
