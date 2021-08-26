@@ -15,7 +15,7 @@ To customize the docker compose settings, we provide an `.env` file at
 `docker-compose.env` is:
 
 <!-- prettier-ignore-start -->
-```yaml
+```env
 IMAGE_NAME=okpt/opensearch
 IMAGE_PATH=docker/opensearch/Dockerfile
 CONTAINER_ENV_PATH=docker/opensearch/container.env
@@ -28,7 +28,7 @@ To customize the performance tool, there is an `.env` file at
 `container.env` is:
 
 <!-- prettier-ignore-start -->
-```yaml
+```env
 OKPT_COMMAND=test
 OKPT_CONFIG_PATH=config/opensearch/tool.yml
 OKPT_OUTPUT_PATH=output/opensearch-index.json
