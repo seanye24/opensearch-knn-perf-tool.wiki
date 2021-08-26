@@ -11,7 +11,7 @@ The tool has three commands:
 ### **`test`**
 
 ```
-python opensearch-knn-perf-tool.py test <tool-config-path.yml> <test-result-output-path.json>
+python opensearch-knn-perf-tool.py test <path-to-config.yml> <path-to-output.json>
 ```
 
 Running the tests locally can, unfortunately, produce unwanted noise in the test
