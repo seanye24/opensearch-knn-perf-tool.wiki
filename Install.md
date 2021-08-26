@@ -1,6 +1,6 @@
 Requirements:
 
-* >python3.7
+* Python 3.7
 * Docker
 
 Clone the repo to your machine and install the required packages:
