@@ -1,9 +1,10 @@
-The tool is configured using YAML files.
-There is one top level tool configuration file tool.yml that has general tool settings along with k-NN service specific settings in `service.yml` files.
+The tool is configured using YAML files. There is one top level tool
+configuration file tool.yml that has general tool settings along with k-NN
+service specific settings in `service.yml` files.
 
 For example, the default OpenSearch `tool.yml` is:
 
-```yml
+```yaml
 test_name: opensearch_test
 test_id: opensearch_index
 knn_service: opensearch
@@ -16,7 +17,7 @@ test_parameters:
 
 and default OpenSearch `service.yml` is:
 
-```yml
+```yaml
 index_spec: config/opensearch/index-spec.json
 max_num_segments: 10
 index_thread_qty: 1
@@ -24,4 +25,6 @@ bulk_size: 500
 k: 10
 ```
 
-The format of the configuration files are defined with Cerberus' [validation schema](https://docs.python-cerberus.org/en/stable/schemas.html) and can be found [here](link-to-schema-files).
+The format of the configuration files are defined with Cerberus'
+[validation schema](https://docs.python-cerberus.org/en/stable/schemas.html) and
+can be found [here](link-to-schema-files).
