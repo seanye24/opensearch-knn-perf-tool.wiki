@@ -11,4 +11,4 @@ We provide a [Step interface](link-to-Step-interface-code) that generalizes the 
 
 We also provide a [Test interface](link-to-Test-interface-code) that generalizes the functionality of a Test. A test is simply a collection of Steps, so when defining a new Test, you implement the base interface, then define its steps and optionally override the pre-test setup and post-test cleanup actions.
 
-All tests are given a unique test_id string, described in a [factory function](link-to-factory-function). A user specifies the `test_id` in the `tool.yml` file.
+All tests are given a unique `test_id` string, described in a [factory function](link-to-factory-function). A user specifies the `test_id` in the `tool.yml` file.
