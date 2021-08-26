@@ -1,7 +1,7 @@
 The general syntax of the tool is:
 
 ```
-python opensearch-knn-perf-tool.py --log [LOGLEVEL] <command> <configuration-options> ...
+python opensearch-knn-perf-tool.py [--log LOGLEVEL] <command> <configuration-options> ...
 
 --log       log level of tool, options are: info, debug, warning, error, critical
 ```
@@ -30,11 +30,11 @@ information about the Docker setup can be found [here](docker-wiki-page-link).
 ### **`diff`** (not implemented yet)
 
 ```
-python opensearch-knn-perf-tool.py diff <test-result1.json> <test-result2.json> --file [diff-output-path.json] --metadata
+python opensearch-knn-perf-tool.py diff <test-result1.json> <test-result2.json> [--file diff-output-path.json] [--metadata] [--keys key1,key2,...]
 
---file                    file path of output, outputs diff to file instead of console
---metadata                add test result metadata into the diff
---keys [key1,key2,...]    specify keys from test result to diff
+--file        file path of output, outputs diff to file instead of console
+--metadata    add test result metadata into the diff
+--keys        specify keys from test result to diff
 ```
 
 ### **`plot`** (not implemented yet)
