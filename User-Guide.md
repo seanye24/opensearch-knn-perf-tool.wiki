@@ -150,4 +150,4 @@ OKPT_LOG_LEVEL=info
 
 The entire Docker setup looks something like: [[/images/docker.png|ALT TEXT]]
 
-To learn more about the Docker setup, see [here](Developer-Guide#docker).
+To learn more about the Docker setup, see [here](Developer-Guide#docker-1).
