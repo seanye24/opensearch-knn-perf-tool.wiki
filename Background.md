@@ -1,5 +1,0 @@
-OpenSearch’s [k-NN plugin](https://opensearch.org/docs/search-plugins/knn/index/) provides users better search functionality, finding the k-nearest neighbors given a query vector. In order to scale the k-NN search, OpenSearch utilizes [approximate nearest neighbors search](https://opensearch.org/docs/search-plugins/knn/index/) libraries such as NMSLIB. Currently, OpenSearch only supports NMSLIB but may support other libraries in the future. 
-
-There have been reports that the k-NN plugin adds potentially a 5x performance overhead compared to the library (NMSLIB) itself but at the time, there weren’t any ways to validate/disprove that claim. Moreover, the k-NN plugin also lacked a robust tool to catch any performance regressions that would come from new changes. 
-
-This tool intends to accurately measure and compare the performance of the k-NN plugin versus k-NN libraries. The ultimate goal of the tool is to strengthen the plugin’s CI and development workflow, detecting any potential performance issues before it’s too late.
