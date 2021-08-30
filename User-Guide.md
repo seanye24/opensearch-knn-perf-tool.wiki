@@ -113,9 +113,9 @@ indexing or NMSLIB querying. These can be specified with `test_id` in the
 `tool.yml` file. The provided tests are: `opensearch-index`, `opensearch-query`,
 `nmslib-index`, `nmslib-query`.
 
-In order to add new tests, see [here](wiki/Developer-Guide#adding-new-tests).
+In order to add new tests, see [here](Developer-Guide#adding-new-tests).
 
-To learn more about the test setup, see [here](wiki/Developer-Guide#testing).
+To learn more about the test setup, see [here](Developer-Guide#testing).
 
 ## Docker
 
@@ -150,4 +150,4 @@ OKPT_LOG_LEVEL=info
 
 The entire Docker setup looks something like: [[/images/docker.png|ALT TEXT]]
 
-To learn more about the Docker setup, see [here](wiki/Developer-Guide#docker).
+To learn more about the Docker setup, see [here](Developer-Guide#docker).
