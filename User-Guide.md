@@ -13,6 +13,31 @@ cd opensearch-knn-perf-tool
 pip install -r requirements.txt
 ```
 
+# Usage
+
+To run a test with the default settings, run:
+
+```
+docker compose --file docker/opensearch/docker-compose.yml --env-file docker/opensearch/docker-compose.env --project-directory . up
+```
+
+While `test` command has to run through Docker, the other `diff` and `plot`
+commands can and should be run locally directly with `python`.
+
+> NOTE: The remaining examples are incomplete and need to be updated.
+
+To run a `diff` with default settings, run:
+
+```
+python opensearch-knn-perf-tool.py diff result1.json result2.json
+```
+
+To run a `plot` with default settings, run:
+
+```
+python opensearch-knn-perf-tool.py plot result1.json result2.json
+```
+
 # Syntax
 
 The general syntax of the tool is:
@@ -30,19 +55,6 @@ The tool has three commands:
 ```
 python opensearch-knn-perf-tool.py test <path-to-config.yml> <path-to-output.json>
 ```
-
-Running the tests locally can, unfortunately, produce unwanted noise in the test
-results, so we’ve provided a Docker setup to help containerize and isolate the
-process. To run the OpenSearch tests in a Docker container with the default
-configuration and setup, just run:
-
-```
-docker compose --file docker/opensearch/docker-compose.yml --env-file docker/opensearch/docker-compose.env --project-directory . up
-```
-
-To customize the tool parameters, you need to modify the existing env files at
-`docker/<service>/docker-compose.env` and `docker/<service>/container.env`. More
-information about the Docker setup can be found [here](docker-wiki-page-link).
 
 ### **`diff`** (not implemented yet)
 
@@ -102,6 +114,9 @@ indexing or NMSLIB querying. These can be specified with `test_id` in the
 
 In order to add new tests, see [here](link-to-adding-tests-in-developer-guide).
 
+To learn more about the test setup, see
+[here](link-to-testing-in-developer-guide).
+
 ## Docker
 
 Each Docker image comes with an accompanying `docker-compose.yml` at
@@ -134,3 +149,6 @@ OKPT_LOG_LEVEL=info
 <!-- prettier-ignore-end -->
 
 The entire Docker setup looks something like: [[/images/docker.png|ALT TEXT]]
+
+To learn more about the Docker setup, see
+[here](link-to-docker-in-developer-guide).
