@@ -1,5 +1,3 @@
-# Developer Guide
-
 - [Getting Started](#getting-started)
 - [Development Environment](#development-environment)
 - [Project Structure](#project-structure)
