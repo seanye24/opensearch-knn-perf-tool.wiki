@@ -13,7 +13,7 @@ cd opensearch-knn-perf-tool
 pip install -r requirements.txt
 ```
 
-# Usage
+# Syntax
 
 The general syntax of the tool is:
 
@@ -63,7 +63,7 @@ python opensearch-knn-perf-tool.py plot <test-result1.json> <test-result2.json> 
 # Configuration
 
 The tool is configured using YAML files. There is one top level tool
-configuration file tool.yml that has general tool settings along with k-NN
+configuration file `tool.yml` that has general tool settings along with k-NN
 service specific settings in `service.yml` files.
 
 For example, the default OpenSearch `tool.yml` is:
@@ -95,60 +95,19 @@ can be found [here](link-to-schema-files).
 
 ## Tests
 
-A key aspect of the performance tool is the ability to run consistent, accurate
-tests against OpenSearch, NMSLIB, and any potential k-NN service. Some of the
-terminology that this tool uses:
+We have provided some sample tests that cover common use cases such OpenSearch
+indexing or NMSLIB querying. These can be specified with `test_id` in the
+`tool.yml` file. The provided tests are: `opensearch-index`, `opensearch-query`,
+`nmslib-index`, `nmslib-query`.
 
-- **Step / Test Step**: A single action made against a k-NN service. This could
-  include making a single bulk index request to OpenSearch, refreshing the
-  index, or creating an NMSLIB index. A _step_ generally cannot be decomposed
-  into smaller units. A _step_ can be profiled by measuring the time before and
-  after the step.
-- **Measure**: A statistic or measure such `time_took` or `memory_used`.
-- **Step Measure**: A _measure_ about a single step. These are often related to
-  key performance indicators (KPI).
-- **Test Measure**: A statistic or measure about a test. Like a _step measure_,
-  this could be `time_took` or `memory_used` but over the entire test, instead
-  of a single step. These are often related to key performance indicators (KPI).
-  Calculated by aggregating the _measures_ of the test’s respective steps.
-- **Test**: A collection of steps. A _test_ can be profiled by
-  adding/aggregating the measures of its steps. A _test_ is a general process
-  intended to be profiled such indexing or querying in OpenSearch but can be
-  decomposed into smaller units.
-- **Run / Test Run:** An execution of a single _Test_. A user may want multiple
-  runs of a _Test_ to validate a hypothesis across a larger sample size of
-  results.
-
-We provide a [Step interface](link-to-Step-interface-code) that generalizes the
-functionality of a Step, so to create a Step, you would create a subclass of
-Step and add the step specific logic. We have provided some example Steps for
-OpenSearch and NMSLIB that represent some common actions that should be used as
-templates for implementing a new Step.
-
-We also provide a [Test interface](link-to-Test-interface-code) that generalizes
-the functionality of a Test. A test is simply a collection of Steps, so when
-defining a new Test, you implement the base interface, then define its steps and
-optionally override the pre-test setup and post-test cleanup actions.
-
-All tests are given a unique `test_id` string, described in a
-[factory function](link-to-factory-function). A user specifies the `test_id` in
-the `tool.yml` file.
+In order to add new tests, see [here](link-to-adding-tests-in-developer-guide).
 
 ## Docker
 
-Running the tests on any machine can be hard to configure consistently and may
-produce noisy test results, so it’s a good idea to package the performance tool
-into a [container](https://www.docker.com/resources/what-container). There are
-different containerization options, but we’ve gone with
-[Docker](https://www.docker.com/).
-
-We provide a Docker image for each k-NN service. The Dockerfiles can be found at
-`docker/<service>/Dockerfile`.
-
-Each image comes with an accompanying `docker-compose.yml` at
+Each Docker image comes with an accompanying `docker-compose.yml` at
 `docker/<service>/docker-compose.yml`.
 
-To customize the docker compose settings, we provide an `.env` file at
+To customize the `docker compose` settings, we provide a `.env` file at
 `docker/<service>/docker-compose.env`. For example, the default OpenSearch
 `docker-compose.env` is:
 
