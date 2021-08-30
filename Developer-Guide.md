@@ -1,10 +1,3 @@
-- [Getting Started](#getting-started)
-- [Development Environment](#development-environment)
-- [Project Structure](#project-structure)
-- [Configuration](#configuration)
-- [Testing](#testing)
-- [Docker](#docker)
-
 # Getting Started
 
 So you want to contribute code to the OpenSearch k-NN Performance Tool?
