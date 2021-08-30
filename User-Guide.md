@@ -103,7 +103,8 @@ k: 10
 
 The format of the configuration files are defined with Cerberus'
 [validation schema](https://docs.python-cerberus.org/en/stable/schemas.html) and
-can be found [here](link-to-schema-files).
+can be found
+[here](https://github.com/jmazanec15/opensearch-knn-perf-tool/blob/main/okpt/io/config/schemas).
 
 ## Tests
 
@@ -112,10 +113,9 @@ indexing or NMSLIB querying. These can be specified with `test_id` in the
 `tool.yml` file. The provided tests are: `opensearch-index`, `opensearch-query`,
 `nmslib-index`, `nmslib-query`.
 
-In order to add new tests, see [here](link-to-adding-tests-in-developer-guide).
+In order to add new tests, see [here](wiki/Developer-Guide#adding-new-tests).
 
-To learn more about the test setup, see
-[here](link-to-testing-in-developer-guide).
+To learn more about the test setup, see [here](wiki/Developer-Guide#testing).
 
 ## Docker
 
@@ -150,5 +150,4 @@ OKPT_LOG_LEVEL=info
 
 The entire Docker setup looks something like: [[/images/docker.png|ALT TEXT]]
 
-To learn more about the Docker setup, see
-[here](link-to-docker-in-developer-guide).
+To learn more about the Docker setup, see [here](wiki/Developer-Guide#docker).
