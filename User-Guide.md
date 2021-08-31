@@ -28,9 +28,6 @@ To run a test with the default settings, run:
 docker compose --file docker/opensearch/docker-compose.yml --env-file docker/opensearch/docker-compose.env --project-directory . up
 ```
 
-While `test` command is recommended to be run through Docker, the other `diff`
-and `plot` commands can and should be run locally directly with `python`.
-
 > NOTE: While it is recommended to run `test` inside Docker with
 > `docker compose up`, it is not required. The `test` command can run OpenSearch
 > tests, as long as the tool is run with OpenSearch running on `PORT 9200`.
@@ -54,6 +51,9 @@ to
 to free up even more disk space.
 
 **_The remaining examples are incomplete and need to be updated._**
+
+While `test` command is recommended to be run through Docker, the other `diff`
+and `plot` commands can and should be run locally directly with `python`.
 
 To run a `diff` with default settings, run:
 
