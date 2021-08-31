@@ -15,16 +15,45 @@ pip install -r requirements.txt
 
 # Usage
 
+Before running tests, make sure to create the `output/` directory if you haven't
+already:
+
+```
+mkdir output
+```
+
 To run a test with the default settings, run:
 
 ```
 docker compose --file docker/opensearch/docker-compose.yml --env-file docker/opensearch/docker-compose.env --project-directory . up
 ```
 
-While `test` command has to run through Docker, the other `diff` and `plot`
-commands can and should be run locally directly with `python`.
+While `test` command is recommended to be run through Docker, the other `diff`
+and `plot` commands can and should be run locally directly with `python`.
 
-> NOTE: The remaining examples are incomplete and need to be updated.
+> NOTE: While it is recommended to run `test` inside Docker with
+> `docker compose up`, it is not required. The `test` command can run OpenSearch
+> tests, as long as the tool is run with OpenSearch running on `PORT 9200`.
+
+After the tests have finished running, you can run
+
+```
+docker compose --file docker/opensearch/docker-compose.yml --env-file docker/opensearch/docker-compose.env --project-directory . down
+```
+
+to
+[remove any stopped containers](https://docs.docker.com/compose/reference/down/)
+and run
+
+```
+docker system prune --volumes -f
+```
+
+to
+[remove any leftover images and volumes](https://docs.docker.com/engine/reference/commandline/system_prune/)
+to free up even more disk space.
+
+**_The remaining examples are incomplete and need to be updated._**
 
 To run a `diff` with default settings, run:
 
@@ -110,8 +139,14 @@ can be found
 
 We have provided some sample tests that cover common use cases such OpenSearch
 indexing or NMSLIB querying. These can be specified with `test_id` in the
-`tool.yml` file. The provided tests are: `opensearch-index`, `opensearch-query`,
-`nmslib-index`, `nmslib-query`.
+`tool.yml` file. The currently available tests are:
+
+| Test Name          | Description                                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `opensearch_index` | <ul><li>Creates an OpenSearch index with a disabled refresh interval</li><li>Bulk injests vectors from dataset</li><li>Refreshes index</li></ul> |
+| `opensearch_query` | <ul><li>Queries each vector against an OpenSearch index</li></ul>                                                                                |
+| `nmslib_index`     | <ul><li>Creates an NMSLIB index</li><li>Adds vectors to index</li><li>Creates index</li></ul>                                                    |
+| `nmslib_query`     | <ul><li>Queries each vector against an NMSLIB index</li></ul>                                                                                    |
 
 In order to add new tests, see [here](Developer-Guide#adding-new-tests).
 
@@ -135,6 +170,15 @@ OPENSEARCH_STARTUP_CONFIG_PATH=config/opensearch/opensearch.yml
 ```
 <!-- prettier-ignore-end -->
 
+When using the provided `docker-compose.yml`, we mount some directories from the
+host machine onto the Docker container (rather than the entire repo to save
+space), so there are some conventions you should be aware of:
+
+- datasets should go in a `dataset/` directory
+- configs should go in a `config/` directory
+- output should go in an `output/` directory (which can be empty but should be
+  created before running `docker compose up`)
+
 To customize the performance tool, there is an `.env` file at
 `docker/<service>/container.env`. For example, the default OpenSearch
 `container.env` is:
@@ -148,6 +192,12 @@ OKPT_LOG_LEVEL=info
 ```
 <!-- prettier-ignore-end -->
 
-The entire Docker setup looks something like: [[/images/docker.png|ALT TEXT]]
+> Note: When using Docker, the default output path is
+> `output/opensearch-index.json`, so be sure to change that value in your
+> `container.env` file to prevent previous test results from getting
+> overwritten.
+
+The entire Docker setup looks something like:
+[[/images/docker.png | docker setup]]
 
 To learn more about the Docker setup, see [here](Developer-Guide#docker-1).
