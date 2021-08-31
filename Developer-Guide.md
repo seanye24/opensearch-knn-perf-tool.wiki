@@ -200,12 +200,16 @@ method.
 Similar to steps, tests also need to have a uniform interface to be easily
 defined and aggregated, so we provide a base `Test` class that should be
 extended for new tests. Besides defining a test's steps, it also requires some
-setup and cleanup. There are 4 types of these actions: pre-suite `setup`,
-post-suite `cleanup`, pre-run `setup`, and post-run `cleanup`. Pre/post-suite
-actions only occur once before and after all of the tests runs and pre/post-run
-actions occur before and after every test run. Pre/post-suite actions are
-defined in the `setup` and `_cleanup` methods, while pre/post-run actions should
-be specified in the `_run_steps` method.
+setup and cleanup.
+
+There are 4 types of these actions: pre-suite `setup`, post-suite `cleanup`,
+pre-run `setup`, and post-run `cleanup`. Pre/post-suite actions only occur once
+before and after all of the tests runs and pre/post-run actions occur before and
+after every test run. Pre-suite actions are defined in the `setup` methods,
+while pre-run actions should be specified in the `_run_steps` method and
+post-run actions should be specified in the `_cleanup` method. Support for
+post-suite actions has not been implemented yet but it will likely be in a
+`cleanup` method in a later PR.
 
 Test steps should be specified by executing the steps and storing their results
 in the `self.step_results` list which will get aggregated after a test is ran.
